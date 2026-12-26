@@ -5,7 +5,7 @@
  *   src/data/portfolio.ts -> PORTFOLIO_LINKS
  *
  * Place your PDF resume at:
- *   public/Mukkesh_Rao_Resume.pdf
+ *   public/Mukkesh_Rao_SOC_Analyst_Resume.pdf
  * ============================================================================ */
 
 export * from './portfolio';

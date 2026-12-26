@@ -23,6 +23,7 @@ import {
 interface ToastState {
   message: string;
   tone: 'success' | 'info';
+  duration?: number;
 }
 
 export default function App() {
@@ -43,13 +44,17 @@ export default function App() {
 
   const [toast, setToast] = useState<ToastState | null>(null);
 
-  const notify = useCallback((message: string, tone: 'success' | 'info' = 'success') => {
-    setToast({ message, tone });
+  const notify = useCallback((
+    message: string,
+    tone: 'success' | 'info' = 'success',
+    duration?: number
+  ) => {
+    setToast({ message, tone, duration });
   }, []);
 
   useEffect(() => {
     if (!toast) return;
-    const t = window.setTimeout(() => setToast(null), 3800);
+    const t = window.setTimeout(() => setToast(null), toast.duration ?? 3800);
     return () => window.clearTimeout(t);
   }, [toast]);
 
@@ -80,15 +85,27 @@ export default function App() {
     return () => observer.disconnect();
   }, []);
 
-  const handleDownloadResume = useCallback(() => {
-    const link = document.createElement('a');
-    link.href = PROFILE.resumePdfPath;
-    link.download = 'Mukkesh_Rao_Resume.pdf';
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  const handleDownloadResume = useCallback(async () => {
+    const filename = 'Mukkesh_Rao_SOC_Analyst_Resume.pdf';
+    notify('Downloading...', 'info');
 
-    notify('Downloading Mukkesh_Rao_Resume.pdf...', 'success');
+    try {
+      const response = await fetch(PROFILE.resumePdfPath);
+      if (!response.ok) throw new Error(`Resume download failed (${response.status})`);
+
+      const blob = await response.blob();
+      const objectUrl = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = objectUrl;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+      notify('Downloaded ✓', 'success', 2000);
+    } catch {
+      notify('Resume download failed. Please try again.', 'info', 3800);
+    }
   }, [notify]);
 
   return (

@@ -90,11 +90,11 @@ export interface AchievementItem {
 /* ============================================================================
  * RECRUITER & DEPLOYMENT CONFIG — Update your live links here once before deploy
  * ----------------------------------------------------------------------------
- * - Place your final PDF resume at:  public/Mukkesh_Rao_Resume.pdf
+ * - Place your final PDF resume at:  public/Mukkesh_Rao_SOC_Analyst_Resume.pdf
  * - Replace githubUrl / linkedinUrl with your exact live profile URLs
  * ============================================================================ */
 export const PORTFOLIO_LINKS = {
-  resumePdfPath: '/Mukkesh_Rao_Resume.pdf',
+  resumePdfPath: '/Mukkesh_Rao_SOC_Analyst_Resume.pdf',
   githubUrl: 'https://github.com/mukkeshrao',
   linkedinUrl: 'https://linkedin.com/in/mukkeshrao',
   email: 'themuvaren@gmail.com',
